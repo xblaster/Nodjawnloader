@@ -1,35 +1,40 @@
 {
-  "name": "node-downloader",
-  "version": "0.0.1",
-  "private": true,
+  "name": "nodjawnloader",
+  "version": "2.0.0",
+  "description": "Download like a ninja! Modern stream-proxying downloader bypassing restrictive firewalls.",
+  "type": "module",
+  "main": "server/index.js",
   "scripts": {
-    "start": "node app",
-    "snyk-protect": "snyk protect",
-    "prepublish": "npm run snyk-protect"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
+    "test": "vitest run"
   },
+  "keywords": [
+    "downloader",
+    "websocket",
+    "file-system-access-api",
+    "proxy",
+    "stream"
+  ],
+  "author": "Jérôme WAX",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.28.2",
   "dependencies": {
-    "express": "4.16.0",
-    "ejs": "*",
-    "less-middleware": "~2.0.0",
-    "socket.io": "1.0.1",
-    "express-uglify": "*",
-    "lodash": "~4.17.5",
-    "btoa": "~1.1.0",
-    "snyk": "^1.69.10"
+    "express": "^4.21.2",
+    "ipaddr.js": "^2.2.0",
+    "socket.io": "^4.8.1"
   },
   "devDependencies": {
-    "grunt": "~0.4.1",
-    "grunt-contrib-jshint": "~0.3.0",
-    "grunt-contrib-nodeunit": "~0.1.2",
-    "grunt-contrib-uglify": "*",
-    "grunt-cli": "*",
-    "uglify-js": "~2.2.1",
-    "grunt-contrib-copy": "~0.4.1",
-    "grunt-contrib-clean": "~0.4.0",
-    "grunt-contrib-less": "~0.5.0",
-    "grunt-string-replace": "~0.2.3",
-    "grunt-jslint": "~0.2.5a",
-    "grunt-contrib-watch": "~0.3.1"
-  },
-  "snyk": true
+    "@tailwindcss/vite": "^4.0.0",
+    "socket.io-client": "^4.8.1",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.1.0",
+    "vitest": "^5.0.4"
+  }
 }

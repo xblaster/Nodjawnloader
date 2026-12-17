@@ -1,30 +1,24 @@
-Nodjawnloader : Download like a ninja !
-============
+# Nodjawnloader 2.0
 
-Nodjawnloader = Node.js + Ninja + Downlader
+Téléchargeur proxy-streamer (Node 22, Express, Socket.IO), en ligne sur `ninja.lo2k.net`.
 
-# What is Nodjawnloader ? 
+Respectez les règles de sécurité de votre fournisseur ou de votre entreprise.
 
-Some firewall block zip, war, jar or nearly eveything but GET http requests. Nodjawnloader server will download 
-your request and send file blocks to your client browser with websocket or long polling using socket.io. 
-When all blocks are downloaded by you browser, the file 
-is exposed to you using HTML5 File API.
+## Provenance de ce code
 
-Please respect security recommandation of you provider or company !
+Le 2026-12-17, ce contenu a été récupéré du conteneur en production
+(`xblaster/nodjawnloader:20261014-5cbee1d`) : les sources de la version 2 étaient introuvables.
 
-# Requirement
+- `server/`, `package.json`, `pnpm-lock.yaml` : identiques à la production.
+- `dist/` : interface **compilée**. Ses sources (Vite, Tailwind) et les tests manquent, donc les scripts
+  `dev`, `build`, `preview` et `test` de `package.json` ne fonctionnent pas.
+- `Dockerfile` : reconstruit depuis l'historique de l'image.
 
-WARNING :  Only tested with Chrome 26
+L'ancienne application (2013-2018) reste dans l'historique git, jusqu'au commit `7ad46e1`.
 
-# Launch your own server
+## Lancer
 
-Checkout the project and type in a command line
->npm install
-
->node app.js
-
-# TODO LIST
-
-# License
-Copyright (c) 2013 Jérôme WAX
-Licensed under the MIT license.
+```sh
+pnpm install --prod
+pnpm start   # http://localhost:3033, santé : /api/health
+```
