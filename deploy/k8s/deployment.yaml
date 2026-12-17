@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
         - name: nodjawnloader
-          image: xblaster/nodjawnloader:20261014-5cbee1d
+          image: xblaster/nodjawnloader:20261217-7d7d7d3
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

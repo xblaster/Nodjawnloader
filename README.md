@@ -7,7 +7,7 @@ Respectez les règles de sécurité de votre fournisseur ou de votre entreprise.
 ## Provenance de ce code
 
 Le 2026-12-17, ce contenu a été récupéré du conteneur en production
-(`xblaster/nodjawnloader:20261014-5cbee1d`) : les sources de la version 2 étaient introuvables.
+(`xblaster/nodjawnloader:20261014-5cbee1d`, dépendances corrigées depuis) : les sources de la version 2 étaient introuvables.
 
 - `server/`, `package.json`, `pnpm-lock.yaml` : identiques à la production.
 - `dist/` : interface **compilée**. Ses sources (Vite, Tailwind) et les tests manquent, donc les scripts
@@ -28,7 +28,7 @@ pnpm start   # http://localhost:3033, santé : /api/health
 Image en production, conservée sur Docker Hub :
 
 ```
-xblaster/nodjawnloader@sha256:f8d59038068b84e21b3902b85914678ec1e3f5b173c2538faa1b4142cc2fc758
+xblaster/nodjawnloader@sha256:a30ceffd19c2263fae9fabf4ba6f0bc74d3b5d53cd18ecf002ce337fa818f89e
 ```
 
 Reconstruire depuis ce dépôt (si l'image a disparu) :
