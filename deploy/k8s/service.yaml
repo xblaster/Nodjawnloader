@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodjawnloader-service
+  namespace: nodjawnloader
+  labels:
+    app: nodjawnloader
+    app.kubernetes.io/name: nodjawnloader
+    app.kubernetes.io/component: proxy-downloader
+spec:
+  type: ClusterIP
+  selector:
+    app: nodjawnloader
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3033
+      protocol: TCP

@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nodjawnloader-ingress
+  namespace: nodjawnloader
+  labels:
+    app: nodjawnloader
+    app.kubernetes.io/name: nodjawnloader
+    app.kubernetes.io/component: proxy-downloader
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/websocket-services: "nodjawnloader-service"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ninja.lo2k.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nodjawnloader-service
+                port:
+                  number: 80
